@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistem Antrian Bank</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      box-sizing: border-box;
+    }
+
+    button {
+      background: #007bff;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .output {
+      margin-top: 15px;
+      padding: 12px;
+      background: #eef;
+      border-radius: 6px;
+      min-height: 50px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Sistem Antrian Bank</h1>
+
+    <h3>Ambil Nomor Antrian</h3>
+    <input type="text" id="nama" placeholder="Nama Nasabah">
+
+    <select id="layanan">
+      <option value="Setoran">Setoran</option>
+      <option value="Tarikan">Tarikan</option>
+      <option value="Customer Service">Customer Service</option>
+    </select>
+
+    <button type="button" onclick="ambilNomor()">Ambil Nomor</button>
+
+    <h3>Menu</h3>
+    <button type="button" onclick="lihatAntrean()">Lihat Antrean</button>
+    <button type="button" onclick="panggilNasabah()">Panggil Nasabah</button>
+    <button type="button" onclick="resetAntrean()">Reset Antrean</button>
+
+    <div class="output" id="output"></div>
+  </div>
+
+  <script>
+    let antrean = [];
+    let nomorAkhir = 0;
+
+    function ambilNomor() {
+      const nama = document.getElementById("nama").value.trim();
+      const layanan = document.getElementById("layanan").value;
+
+      if (nama === "") {
+        alert("Nama tidak boleh kosong!");
+        return;
+      }
+
+      nomorAkhir++;
+
+      const nasabah = {
+        nomor: nomorAkhir,
+        nama: nama,
+        layanan: layanan
+      };
+
+      antrean.push(nasabah);
+
+      document.getElementById("output").innerHTML =
+        "Nomor Antrian Anda: <b>" + nasabah.nomor + "</b><br>" +
+        "Nama: " + nasabah.nama + "<br>" +
+        "Layanan: " + nasabah.layanan;
+
+      document.getElementById("nama").value = "";
+    }
+
+    function lihatAntrean() {
+      if (antrean.length === 0) {
+        document.getElementById("output").innerHTML =
+          "Tidak ada nasabah dalam antrean.";
+        return;
+      }
+
+      let teks = "<b>Daftar Antrean:</b><br>";
+
+      antrean.forEach(function(n) {
+        teks += "No: " + n.nomor + " | " + n.nama + " (" + n.layanan + ")<br>";
+      });
+
+      document.getElementById("output").innerHTML = teks;
+    }
+
+    function panggilNasabah() {
+      if (antrean.length === 0) {
+        document.getElementById("output").innerHTML =
+          "Tidak ada antrean yang bisa dipanggil.";
+        return;
+      }
+
+      const n = antrean.shift();
+
+      document.getElementById("output").innerHTML =
+        "<b>Nasabah Dipanggil</b><br>" +
+        "Nomor: " + n.nomor + "<br>" +
+        "Nama: " + n.nama + "<br>" +
+        "Layanan: " + n.layanan;
+    }
+
+    function resetAntrean() {
+      antrean = [];
+      nomorAkhir = 0;
+      document.getElementById("output").innerHTML =
+        "Semua antrean telah direset.";
+    }
+  </script>
+</body>
+</html>
